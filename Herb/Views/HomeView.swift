@@ -13,6 +13,16 @@ struct HomeView: View {
     private var tasks: [RenewalTask]
 
     @State private var showAddTask = false
+    
+    @Environment(\.modelContext) private var context
+    
+    private func deleteTasks(at offsets: IndexSet) {
+
+        for index in offsets {
+            let task = tasks[index]
+            context.delete(task)
+        }
+    }
 
     var body: some View {
 
@@ -23,16 +33,14 @@ struct HomeView: View {
                 Color(.systemGroupedBackground)
                     .ignoresSafeArea()
 
-                ScrollView {
+                List {
 
-                    VStack(spacing: 16) {
-
-                        ForEach(tasks) { task in
-                            TaskCardView(task: task)
-                        }
+                    ForEach(tasks) { task in
+                        TaskCardView(task: task)
                     }
-                    .padding()
+                    .onDelete(perform: deleteTasks)
                 }
+                .listStyle(.plain)
             }
             .navigationTitle("Renewals")
             .toolbar {
