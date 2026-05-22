@@ -24,7 +24,7 @@ struct TaskCardView: View {
 
                 Circle()
                     .fill(statusColor)
-                    .frame(width: 12, height: 12)
+                    .frame(width: 10, height: 10)
             }
 
             Text(task.renewalDate.formatted(date: .abbreviated, time: .omitted))
@@ -33,13 +33,13 @@ struct TaskCardView: View {
             Text(task.frequency.rawValue)
                 .font(.caption)
                 .padding(6)
-                .background(Color.blue.opacity(0.1))
+                .background(Color.accentColor.opacity(0.15))
                 .cornerRadius(8)
         }
         .padding()
-        .background(Color(.systemBackground))
-        .cornerRadius(20)
-        .shadow(radius: 2)
+        .background(Color(.secondarySystemBackground))
+        .cornerRadius(16)
+        .shadow(color: Color.black.opacity(0.1), radius: 4)
     }
 
     var statusColor: Color {
