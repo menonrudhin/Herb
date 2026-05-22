@@ -6,12 +6,15 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
-struct HerbApp: App {
+struct RenewlyApp: App {
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            HomeView()
         }
+        .modelContainer(for: RenewalTask.self)
     }
 }
