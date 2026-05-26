@@ -8,6 +8,8 @@ import Foundation
 
 enum Frequency: String, Codable, CaseIterable {
     case oneTime = "One Time"
+    case daily = "Daily"
+    case weekly = "Weekly"
     case monthly = "Monthly"
     case quarterly = "Quarterly"
     case yearly = "Yearly"

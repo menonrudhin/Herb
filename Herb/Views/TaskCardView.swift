@@ -44,8 +44,11 @@ struct TaskCardView: View {
 
     var statusColor: Color {
 
-        if Calendar.current.isDateInToday(task.renewalDate) {
-            return .red
+        let today = Calendar.current.startOfDay(for: Date())
+        let renewal = Calendar.current.startOfDay(for: task.renewalDate)
+
+        if renewal <= today {
+            return .red   // due today OR overdue
         }
 
         return .green
