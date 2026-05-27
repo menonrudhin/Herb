@@ -41,6 +41,9 @@ struct TaskDetailView: View {
             .scrollContentBackground(.hidden)
             .navigationTitle("Task Details")
             .navigationBarTitleDisplayMode(.inline)
+            .onDisappear {
+                NotificationService.shared.scheduleNotification(for: task)
+            }
         }
         .presentationBackground(.ultraThinMaterial)
         .presentationDragIndicator(.visible)

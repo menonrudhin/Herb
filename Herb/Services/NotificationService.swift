@@ -12,6 +12,8 @@ final class NotificationService {
 
     static let shared = NotificationService()
 
+    private static let notificationHour = 9
+
     func requestPermission() {
 
         UNUserNotificationCenter.current()
@@ -38,8 +40,8 @@ final class NotificationService {
             intentIdentifiers: []
         )
 
-        UNUserNotificationCenter.current()
-            .setNotificationCategories([category])
+        let center = UNUserNotificationCenter.current()
+        center.setNotificationCategories([category])
 
         let content = UNMutableNotificationContent()
 
@@ -48,23 +50,42 @@ final class NotificationService {
         content.sound = .default
         content.categoryIdentifier = "RENEWAL_CATEGORY"
 
-        let components = Calendar.current.dateComponents(
+        let identifier = task.id.uuidString
+
+        center.removePendingNotificationRequests(withIdentifiers: [identifier])
+
+        let calendar = Calendar.current
+
+        var components = calendar.dateComponents(
             [.year, .month, .day],
             from: task.renewalDate
         )
+        components.hour = Self.notificationHour
+        components.minute = 0
 
-        let trigger = UNCalendarNotificationTrigger(
-            dateMatching: components,
-            repeats: false
-        )
+        let trigger: UNNotificationTrigger
+
+        if let fireDate = calendar.date(from: components),
+           fireDate > Date() {
+
+            trigger = UNCalendarNotificationTrigger(
+                dateMatching: components,
+                repeats: false
+            )
+        } else {
+
+            trigger = UNTimeIntervalNotificationTrigger(
+                timeInterval: 5,
+                repeats: false
+            )
+        }
 
         let request = UNNotificationRequest(
-            identifier: task.id.uuidString,
+            identifier: identifier,
             content: content,
             trigger: trigger
         )
 
-        UNUserNotificationCenter.current()
-            .add(request)
+        center.add(request)
     }
 }
