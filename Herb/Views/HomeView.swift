@@ -13,7 +13,8 @@ struct HomeView: View {
     private var tasks: [RenewalTask]
 
     @State private var showAddTask = false
-    
+    @State private var selectedTask: RenewalTask?
+
     @Environment(\.modelContext) private var context
     
     private func deleteTasks(at offsets: IndexSet) {
@@ -37,6 +38,10 @@ struct HomeView: View {
 
                     ForEach(tasks) { task in
                         TaskCardView(task: task)
+                            .contentShape(Rectangle())
+                            .onTapGesture {
+                                selectedTask = task
+                            }
                     }
                     .onDelete(perform: deleteTasks)
                 }
@@ -54,6 +59,9 @@ struct HomeView: View {
             }
             .sheet(isPresented: $showAddTask) {
                 AddTaskView()
+            }
+            .sheet(item: $selectedTask) { task in
+                TaskDetailView(task: task)
             }
         }
     }
